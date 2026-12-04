@@ -1,18 +1,62 @@
-import { streamText } from 'ai'
-import { google } from '@ai-sdk/google'
+
+import { streamText } from "ai";
+import { google } from "@ai-sdk/google";
 
 export async function POST(request: Request) {
-  const { message } = await request.json()
-  if (typeof message !== 'string' || message.trim().length === 0) {
-    return Response.json({ error: 'Geçersiz soru' }, { status: 400 })
+  try {
+    const body = await request.json();
+    const message = body?.message;
+
+    if (
+      typeof message !== "string" ||
+      message.trim().length === 0
+    ) {
+      return Response.json(
+        { error: "Geçersiz soru." },
+        { status: 400 }
+      );
+    }
+
+    if (message.length > 5000) {
+      return Response.json(
+        { error: "Mesaj çok uzun. Lütfen kısalt." },
+        { status: 400 }
+      );
+    }
+
+    const result = streamText({
+      model: google("gemini-flash-lite-latest"),
+      system: `
+Sen FixBuddy adlı Türkçe tamir ve ev bakım yardımcısısın.
+
+GÖREVİN:
+- Kullanıcının sorununu anlamak.
+- Açık, kısa ve uygulanabilir öneriler sunmak.
+- Gerektiğinde adım adım açıklamak.
+- Kullanıcının anlamadığı teknik terimleri açıklamak.
+
+GÜVENLİK:
+- Elektrik, gaz, yangın ve yapısal hasar risklerinde
+  kullanıcıyı tehlikeli müdahalelerden uzak tut.
+- Bu tür durumlarda profesyonel yardım alınmasını öner.
+- Tehlikeli tesisat veya cihaz sökme işlemlerini tarif etme.
+- Emin olmadığın konularda kesin konuşma.
+- Kullanıcıya hiçbir zaman bilgi uydurma.
+
+YANIT DİLİ:
+Her zaman Türkçe yanıt ver.
+      `,
+      prompt: message.trim(),
+    });
+
+    return result.toTextStreamResponse();
+
+  } catch (error) {
+    console.error("FixBuddy API Error:", error);
+
+    return Response.json(
+      { error: "Bir hata oluştu. Lütfen tekrar dene." },
+      { status: 500 }
+    );
   }
-
-  const result = streamText({
-    model: google('gemini-flash-lite-latest'),
-    system:
-      'Sen FixBuddy adlı Türkçe bir tamir yardımcısısın. Kullanıcıya sorunu konusunda güvenli, kısa, adım adım ve ayrıntılı öneriler ver. Elektrik, gaz veya yapısal risk varsa net biçimde profesyonel birini çağırmasını söyle. Bilmediğin şeyi uydurma.',
-    prompt: message.trim(),
-  })
-
-  return result.toTextStreamResponse()
 }
