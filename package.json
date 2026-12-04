@@ -1,3 +1,4 @@
+
 {
   "name": "fixbuddy-app",
   "version": "0.1.0",
@@ -9,11 +10,10 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@ai-sdk/google": "^4.0.0",
-    "ai": "^7.0.148",
-    "@ai-sdk/react": "^4.0.152",
+    "@ai-sdk/google": "4.0.0",
+    "@ai-sdk/react": "4.0.152",
     "@types/qrcode": "^1.5.6",
-    "ai": "^7.0.148",
+    "ai": "7.0.148",
     "lucide-react": "^1.61.0",
     "next": "16.4.2",
     "qrcode": "^1.5.4",
@@ -29,5 +29,8 @@
     "eslint-config-next": "16.4.2",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "overrides": {
+    "@ai-sdk/provider": "4.0.0"
   }
 }
