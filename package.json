@@ -1,8 +1,10 @@
-
 {
   "name": "fixbuddy-app",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -10,10 +12,10 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@ai-sdk/google": "^4.0.131",
-    "@ai-sdk/react": "^4.0.152",
+    "@ai-sdk/google": "4.0.132",
+    "@ai-sdk/react": "4.0.194",
     "@types/qrcode": "^1.5.6",
-    "ai": "7.0.148",
+    "ai": "7.0.189",
     "lucide-react": "^1.61.0",
     "next": "16.4.2",
     "qrcode": "^1.5.4",
